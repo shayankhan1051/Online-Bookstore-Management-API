@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A considered digital archive for curious readers." />
+    <title>OB / Archive — Online Bookstore</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+    <header class="site-header shell">
+      <a class="brand" href="#top" aria-label="OB Archive home">
+        <span class="brand-mark">OB</span>
+        <span class="brand-copy"><strong>Archive</strong><small>Online bookstore</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation"><a href="#catalogue">Catalogue</a><a href="#manifesto">Manifesto</a></nav>
+      <button class="button button-dark button-small" id="open-create" type="button">Add title <span>↗</span></button>
+    </header>
+
+    <main id="top">
+      <section class="hero shell">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> The independent reading room</p>
+          <h1>A better shelf<br />for <em>sharper minds.</em></h1>
+          <p class="hero-text">A small, beautifully selected archive of stories, ideas, and the books that stay with you long after the final page.</p>
+          <div class="hero-actions"><a class="button button-dark" href="#catalogue">Explore the shelf <span>↓</span></a><span class="micro-copy">Curated with intent<br />Updated daily</span></div>
+        </div>
+        <div class="hero-visual" aria-label="Three-dimensional stack of books">
+          <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+          <div class="visual-label label-top">Vol. 02 <span>↗</span></div>
+          <div class="book-scene">
+            <div class="book book-back"><span>THE<br />CREATIVE<br />ACT</span><i>01</i></div>
+            <div class="book book-middle"><span>THE<br />DESIGN OF<br />EVERYDAY<br />THINGS</span><i>02</i></div>
+            <div class="book book-front"><span>READ<br />SLOWLY.<br />THINK<br />DEEPLY.</span><i>OB / 24</i></div><div class="book-shadow"></div>
+          </div>
+          <div class="visual-label label-bottom">Peshawar · 2024 <span class="label-line"></span></div>
+        </div>
+      </section>
+
+      <section class="stats-strip shell" aria-label="Archive statistics">
+        <div class="stat"><span class="stat-number" id="stat-total">—</span><span>Titles in archive</span></div>
+        <div class="stat"><span class="stat-number" id="stat-stock">—</span><span>Ready to ship</span></div>
+        <div class="stat"><span class="stat-number" id="stat-genres">—</span><span>Ways to get curious</span></div>
+        <div class="api-status"><span class="status-dot" id="status-dot"></span><span id="api-status-text">Connecting to archive</span></div>
+      </section>
+
+      <section class="catalogue shell" id="catalogue">
+        <div class="section-heading"><div><p class="eyebrow">01 / The catalogue</p><h2>Find your next<br /><em>good idea.</em></h2></div><p class="heading-note">Browse the archive by author, genre, or a feeling you cannot quite name yet.</p></div>
+        <div class="catalogue-toolbar"><label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Search title, author, or genre" /></label><label class="select-box"><span>Genre</span><select id="genre-filter"><option value="">All genres</option></select></label><button class="filter-button" id="reset-filters" type="button">Reset <span>↗</span></button></div>
+        <div class="catalogue-meta"><span id="result-count">Loading books...</span><span class="meta-rule"></span><span id="page-label">Page 01</span></div>
+        <div class="book-grid" id="book-grid" aria-live="polite"></div>
+        <div class="empty-state" id="empty-state" hidden><span>∅</span><h3>Nothing on this shelf yet.</h3><p>Try another search or add a new title to the archive.</p></div><div class="pagination" id="pagination"></div>
+      </section>
+
+      <section class="manifesto shell" id="manifesto"><div class="manifesto-card"><p class="eyebrow">02 / Our point of view</p><h2>Books are<br /><em>quiet technology.</em></h2><p>They rearrange the furniture in your head. This archive is for the titles that make room for a bigger thought.</p><span class="signature">OB / Archive</span></div><div class="manifesto-detail"><span>Read widely.</span><span>Keep the good ones.</span><span>Pass them on.</span><div class="detail-circle">✳</div></div></section>
+    </main>
+
+    <footer class="site-footer shell"><span>OB / ARCHIVE</span><span>© 2024 — A small reading room for big ideas.</span><a href="#top">Back to top ↑</a></footer>
+
+    <div class="modal-backdrop" id="modal-backdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-close" id="close-modal" type="button" aria-label="Close form">×</button><p class="eyebrow" id="modal-kicker">Add to the archive</p><h2 id="modal-title">A new<br /><em>good idea.</em></h2><form id="book-form"><input id="book-id" type="hidden" /><label>Title <input id="book-title" name="title" required minlength="2" placeholder="The book's title" /></label><div class="form-row"><label>Author <input id="book-author" name="author" required minlength="2" placeholder="Author name" /></label><label>Price <input id="book-price" name="price" required min="0" step="0.01" type="number" placeholder="0.00" /></label></div><div class="form-row"><label>Genre <input id="book-genre" name="genre" placeholder="Fiction, Design..." /></label><label>Published <input id="book-date" name="publishedDate" type="date" /></label></div><label class="checkbox-label"><input id="book-stock" name="inStock" type="checkbox" checked /> <span>Available on the shelf</span></label><button class="button button-dark form-submit" type="submit"><span id="submit-label">Add title</span> <span>↗</span></button><p class="form-error" id="form-error" role="alert"></p></form></section></div>
+    <div class="toast" id="toast" role="status"></div><script src="/app.js" defer></script>
+  </body>
+</html>
