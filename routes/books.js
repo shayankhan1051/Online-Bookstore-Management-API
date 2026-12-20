@@ -17,6 +17,10 @@ function parsePagination(query) {
   return { page, limit, skip: (page - 1) * limit };
 }
 
+function escapeRegex(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 router.use(requireDatabase);
 
 router.get('/', async (req, res, next) => {
@@ -24,10 +28,10 @@ router.get('/', async (req, res, next) => {
     const { page, limit, skip } = parsePagination(req.query);
     const filters = {};
 
-    if (req.query.author) filters.author = { $regex: req.query.author.trim(), $options: 'i' };
-    if (req.query.genre) filters.genre = { $regex: req.query.genre.trim(), $options: 'i' };
+    if (req.query.author) filters.author = { $regex: escapeRegex(req.query.author.trim()), $options: 'i' };
+    if (req.query.genre) filters.genre = { $regex: escapeRegex(req.query.genre.trim()), $options: 'i' };
     if (req.query.search) {
-      const search = req.query.search.trim();
+      const search = escapeRegex(req.query.search.trim());
       filters.$or = [
         { title: { $regex: search, $options: 'i' } },
         { author: { $regex: search, $options: 'i' } },

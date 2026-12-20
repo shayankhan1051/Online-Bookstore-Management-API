@@ -40,6 +40,10 @@ app.get('*', (req, res) => {
 app.use((error, req, res, next) => {
   console.error(error);
 
+  if (error instanceof SyntaxError && error.status === 400 && Object.prototype.hasOwnProperty.call(error, 'body')) {
+    return res.status(400).json({ success: false, message: 'Request body must contain valid JSON.' });
+  }
+
   if (error.name === 'ValidationError') {
     return res.status(400).json({
       success: false,

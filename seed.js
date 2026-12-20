@@ -14,7 +14,7 @@ const books = [
 
 mongoose.connect(process.env.MONGODB_URI)
   .then(async () => {
-    await Book.deleteMany({});
+    await Book.deleteMany({ title: { $in: books.map((book) => book.title) } });
     await Book.insertMany(books);
     console.log(`${books.length} demo books inserted.`);
     await mongoose.disconnect();
