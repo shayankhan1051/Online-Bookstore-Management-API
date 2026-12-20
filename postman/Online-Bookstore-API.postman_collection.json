@@ -1,0 +1,13 @@
+{
+  "info": { "name": "Online Bookstore Management API", "description": "CS 224 Assignment 02 — CRUD, search, pagination, and health checks.", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:5000" }, { "key": "bookId", "value": "PASTE_BOOK_ID_HERE" }],
+  "item": [
+    { "name": "Health check", "request": { "method": "GET", "url": "{{baseUrl}}/api/health" } },
+    { "name": "Get all books", "request": { "method": "GET", "url": "{{baseUrl}}/api/books?page=1&limit=8" } },
+    { "name": "Search by author and genre", "request": { "method": "GET", "url": "{{baseUrl}}/api/books?author=James&genre=Self%20Development" } },
+    { "name": "Get one book", "request": { "method": "GET", "url": "{{baseUrl}}/api/books/{{bookId}}" } },
+    { "name": "Add a book", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"title\": \"The Midnight Library\",\n  \"author\": \"Matt Haig\",\n  \"genre\": \"Fiction\",\n  \"price\": 15.99,\n  \"publishedDate\": \"2020-09-29\",\n  \"inStock\": true\n}" }, "url": "{{baseUrl}}/api/books" } },
+    { "name": "Update a book", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"price\": 13.99,\n  \"inStock\": false\n}" }, "url": "{{baseUrl}}/api/books/{{bookId}}" } },
+    { "name": "Delete a book", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/books/{{bookId}}" } }
+  ]
+}
